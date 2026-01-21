@@ -1,0 +1,42 @@
+{
+  "groups": [
+    {
+      "name": "resolver",
+      "type": "com.example.gitresolver.config.AppProperties",
+      "sourceType": "com.example.gitresolver.config.AppProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "resolver.git-base-url",
+      "type": "java.lang.String",
+      "description": "Base URL prefix for Git repositories (e.g., https:\/\/alm-github.system.uk.xxx\/pol\/).",
+      "sourceType": "com.example.gitresolver.config.AppProperties"
+    },
+    {
+      "name": "resolver.git-token",
+      "type": "java.lang.String",
+      "description": "Optional personal access token for Git auth.",
+      "sourceType": "com.example.gitresolver.config.AppProperties"
+    },
+    {
+      "name": "resolver.include-group-prefix",
+      "type": "java.lang.String",
+      "description": "GroupId prefix to include from dependency trees (e.g., com.xxx.xxx).",
+      "sourceType": "com.example.gitresolver.config.AppProperties"
+    },
+    {
+      "name": "resolver.nexus-url",
+      "type": "java.lang.String",
+      "description": "Nexus URL for documentation\/links.",
+      "sourceType": "com.example.gitresolver.config.AppProperties"
+    },
+    {
+      "name": "resolver.workdir",
+      "type": "java.lang.String",
+      "description": "Working directory for cloning and build execution. Defaults to system temp if not set.",
+      "sourceType": "com.example.gitresolver.config.AppProperties"
+    }
+  ],
+  "hints": []
+}

@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+resolver:
+  git-base-url: "https://alm-github.system.uk.xxx/pol/"
+  git-token: "${GIT_TOKEN:}"
+  include-group-prefix: "com.xxx.xxx"
+  nexus-url: "https://nexus305.xxx.com"
+  workdir: ""
+
+logging:
+  level:
+    com.example.gitresolver: INFO
+    org.apache.maven.shared.invoker: WARN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health"
+  endpoint:
+    health:
+      probes:
+        enabled: true

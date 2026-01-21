@@ -1,0 +1,27 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: git-resolver-deptree
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: mvn-tree
+          image: maven:3.9-eclipse-temurin-21
+          env:
+            - name: GIT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: git-token
+                  key: token
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -eu
+              git clone https://alm-github.system.uk.xxx/pol/REPO.git /src
+              cd /src
+              git checkout VERSION
+              mvn -B dependency:tree -Dincludes=com.xxx.xxx
